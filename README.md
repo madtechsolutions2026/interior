@@ -8,4 +8,4 @@ A scroll-through 3D home for an interior design studio. Plain HTML, CSS and Java
 
 Project photos are concept images. 3D furniture: Glam Velvet Sofa, Sheen Chair, Specular Silk Pouf and Diffuse Transmission Plant from the [Khronos glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets), CC BY 4.0, recoloured and simplified.
 
-Designed and built by MadTech Solutions.
+Designed and developed by MadTech Solutions.
