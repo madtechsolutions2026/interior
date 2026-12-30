@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interior design studio website</title>
+<meta name="description" content="Interior design for homes, offices and cafes. Walk through your home in 3D before any work begins.">
+<meta name="theme-color" content="#0f3b41">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230f3b41'/%3E%3Cpath d='M9 26V15a7 7 0 0 1 14 0v11z' fill='%23dba791'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Hedvig+Letters+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<nav id="nav" aria-label="Main">
+  <a class="logo" href="#top" data-name>Your Studio</a>
+  <div class="links"><a href="#build">The home</a><a href="#work">Projects</a><a href="#services">Services</a><a href="#studio">Process</a><a href="#estimate">Estimate</a></div>
+  <a class="btn small" href="#contact">Plan my home</a>
+  <button id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+</nav>
+<div id="menu"><a href="#build">The home</a><a href="#work">Projects</a><a href="#services">Services</a><a href="#studio">Process</a><a href="#estimate">Estimate</a><a href="#contact">Plan my home</a></div>
+
+<main>
+<header id="top" class="three"><div class="shade"></div>
+  <div class="copy"><h1>Walk through your home before it exists.</h1>
+  <p>We design interiors in full 3D, so you see every wall, fabric and lamp before a single tile is laid.</p>
+  <div class="row"><a class="btn" href="#contact">Plan my home</a><a class="btn line" href="#build">Take the tour</a></div></div>
+  <div id="load" role="status"><i></i><span>Opening the home</span></div>
+</header>
+
+<section id="build" class="three" style="--h:520"><div class="pin">
+  <div class="cap" data-a=".36" data-b=".52"><h2>First, a drawing.</h2><p>We measure your space and plan how you will move, cook, rest and store things in it.</p></div>
+  <div class="cap" data-a=".54" data-b=".67"><h2>Then, a shell.</h2><p>Walls, openings and services go exactly where the plan says.</p></div>
+  <div class="cap" data-a=".69" data-b="1.1"><h2>Then, a home.</h2><p>Colour, joinery, furniture and light arrive in the right order, managed by one team.</p></div>
+</div></section>
+
+<section id="rooms" class="three" style="--h:640"><div class="pin">
+  <div class="cap side" data-a=".16" data-b=".36"><h2>Living room</h2><p>Limewash walls, a curved velvet sofa and arched windows that catch the late sun.</p></div>
+  <div class="cap side" data-a=".50" data-b=".68"><h2>Kitchen and dining</h2><p>A marble island for the rush of the morning, and a round table for the evening.</p></div>
+  <div class="cap side" data-a=".84" data-b="1.1"><h2>Bedroom</h2><p>Deep petrol, slatted walnut and hidden light, so the room slows down before you do.</p></div>
+</div></section>
+
+<section id="change" class="pink"><div class="wrap">
+  <div class="head"><h2>The same room, twice.</h2><p>Drag the handle to move between the bare shell and the finished room.</p></div>
+  <div id="ba" class="ba"><img src="assets/img/after.webp" alt="Finished living room with clay-pink walls, a velvet sofa and evening sun" loading="lazy"><img class="b" src="assets/img/before.webp" alt="The same room as a bare concrete shell" loading="lazy">
+  <span class="tag l">Before</span><span class="tag r">After</span><i class="bar"></i><input type="range" id="baRange" min="0" max="100" value="50" aria-label="Before and after"></div>
+</div></section>
+
+<section id="light" class="three" style="--h:330"><div class="pin">
+  <div class="panel"><h2>See it at noon. See it at nine.</h2><p>Light changes a room more than paint does. We test yours at every hour before you approve it.</p>
+  <label class="dial"><span>Day</span><input type="range" id="eve" min="0" max="100" value="0" aria-label="Time of day, from day to evening"><span>Evening</span></label></div>
+</div></section>
+
+<section id="finish" class="three" style="--h:220"><div class="pin">
+  <div class="panel"><h2>Change your mind here, not on site.</h2><p>Tap a colour and the room follows.</p>
+  <div class="sw"><b>Sofa</b><div id="swSofa" role="group" aria-label="Sofa colour"></div></div>
+  <div class="sw"><b>Walls</b><div id="swWall" role="group" aria-label="Wall colour"></div></div></div>
+</div></section>
+
+<section id="work" class="cream"><div class="wrap head"><h2>Spaces with a point of view.</h2><p>Homes, offices and cafes. Drag sideways to see them all.</p></div>
+  <div id="rail" class="rail" tabindex="0" aria-label="Projects"></div>
+  <div class="wrap foot"><small>Concept images, ready to be replaced with the studio's finished projects.</small><div class="arrows"><button id="prev" aria-label="Previous project">←</button><button id="next" aria-label="Next project">→</button></div></div>
+</section>
+
+<section id="material" class="petrol"><div class="wrap two">
+  <div class="mat"><img src="assets/img/materials.webp" alt="Material board with walnut, velvet, plaster, brass, linen and marble" loading="lazy"><div id="pins"></div></div>
+  <div><h2>Six materials, one mood.</h2><p>Every home starts on a board like this. You touch the real samples before anything is ordered.</p><ul id="matList"></ul></div>
+</div></section>
+
+<section id="services" class="cream"><div class="wrap"><div class="head"><h2>Everything from the first sketch to the last lamp.</h2></div><div id="svc"></div></div></section>
+
+<section id="studio" class="pink"><div class="wrap two flip">
+  <div><h2>Five steps, one team.</h2><ol id="steps"></ol></div>
+  <figure><img src="assets/img/studio.webp" alt="Designer drawing a floor plan beside a white model of the home" loading="lazy"></figure>
+</div></section>
+
+<section id="estimate" class="petrol"><div class="wrap two">
+  <div><h2>What might it cost?</h2><p>Pick three things for a starting range. The real figure comes after a site visit.</p>
+    <fieldset><legend>Home</legend><div class="pick" id="eHome"></div></fieldset>
+    <fieldset><legend>Scope</legend><div class="pick" id="eScope"></div></fieldset>
+    <fieldset><legend>Finish</legend><div class="pick" id="eLevel"></div></fieldset></div>
+  <div class="bill" aria-live="polite"><span>Estimated range</span><strong id="eSum"></strong><div class="bars" id="eBars"></div><p id="eTime"></p><a class="btn" href="#contact">Get an exact quote</a><small>Sample rates, to be replaced with the studio's own.</small></div>
+</div></section>
+
+<section id="faq" class="cream"><div class="wrap two"><h2>Before you ask.</h2><div id="qa"></div></div></section>
+
+<section id="contact" class="three" style="--h:150"><div class="pin"><form id="form" class="panel" novalidate>
+  <h2>Tell us about your space.</h2>
+  <div class="f2"><label>Name<input id="fName" autocomplete="name" required></label><label>Phone<input id="fPhone" type="tel" autocomplete="tel" inputmode="tel" required></label></div>
+  <div class="f2"><label>Space<select id="fType"><option>1 BHK</option><option>2 BHK</option><option selected>3 BHK</option><option>4 BHK</option><option>Villa</option><option>Office</option><option>Cafe or shop</option></select></label><label>City<input id="fCity" autocomplete="address-level2"></label></div>
+  <label>What would you like to change?<textarea id="fMsg" rows="2"></textarea></label>
+  <button class="btn" type="submit">Book a free visit</button><p id="fOut" role="status"></p>
+</form></div></section>
+</main>
+<footer><div class="wrap"><div><a class="logo" href="#top" data-name>Your Studio</a><p>Interior design for homes, offices and cafes.</p></div>
+  <div><b>Visit</b><p data-address>Studio address goes here</p></div><div><b>Talk to us</b><p data-phone>Phone number goes here</p><p data-email>Email goes here</p></div>
+  <small>Designed and built by MadTech Solutions. 3D furniture: Glam Velvet Sofa, Sheen Chair, Specular Silk Pouf and Diffuse Transmission Plant from the <a href="https://github.com/KhronosGroup/glTF-Sample-Assets">Khronos glTF Sample Assets</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, recoloured and simplified.</small></div></footer>
+<script type="module" src="js/page.js"></script>
+</body>
+</html>
