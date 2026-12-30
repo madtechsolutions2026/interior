@@ -88,9 +88,9 @@ addEventListener('scroll', ui, { passive: true }); layout(); ui(); addEventListe
 let mx = 0, my = 0, px = 0, py = 0; addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
 (async () => {
   try {
-    await document.fonts?.load?.('20px "Hedvig Letters Serif"').catch(() => {});
-    const { createHome, P } = await import('./scene.js'); const bar = $('#load i');
-    home = await createHome($('#stage'), p => bar.style.transform = `scaleX(${p})`); document.body.classList.add('ready');
+    const [{ createHome, P }] = await Promise.all([import('./scene.js'), document.fonts?.load?.('20px "Hedvig Letters Serif"').catch(() => {})]); const bar = $('#load i');
+    home = await createHome($('#stage'), p => bar.style.transform = `scaleX(${p})`);
+    let shown = 0; // the canvas fades in only once it holds a finished picture
     let y = scrollY, prev = performance.now(), T = 0;
     const frame = now => {
       requestAnimationFrame(frame); const dt = Math.min(.5, (now - prev) / 1000); prev = now; T += dt;
@@ -100,7 +100,7 @@ let mx = 0, my = 0, px = 0, py = 0; addEventListener('pointermove', e => { mx = 
       if (inL) { if (eveUser === null) eve.value = Math.round(s.st.eve * 100); else home.S.eve = eveUser; } else if (y > lb + innerHeight * .3 || y < la - innerHeight) eveUser = null;
       px += (mx - px) * Math.min(1, dt * 3); py += (my - py) * Math.min(1, dt * 3); const far = s.pos[2] > 3 ? 2.2 : .22, idle = calm ? 0 : 1;
       const c = home.camera, asp = innerWidth / innerHeight; c.position.copy(P(s.pos[0] + px * far * idle, s.pos[1], s.pos[2] - py * far * .4 * idle)); c.lookAt(P(...s.tar));
-      const hf = s.fov * Math.PI / 180; c.fov = clamp(2 * Math.atan(Math.tan(hf / 2) / asp) * 180 / Math.PI, tall() ? 50 : 38, 82); c.updateProjectionMatrix(); home.render(dt, T);
+      const hf = s.fov * Math.PI / 180; c.fov = clamp(2 * Math.atan(Math.tan(hf / 2) / asp) * 180 / Math.PI, tall() ? 50 : 38, 82); c.updateProjectionMatrix(); home.render(dt, T); if (++shown === 3) document.body.classList.add('ready');
     }; requestAnimationFrame(frame); window.__home = home;
   } catch (e) { console.error('3D unavailable', e); document.body.classList.add('no3d'); $$('a[href="#build"]').forEach(a => a.setAttribute('href', '#work')); layout(); }
 })();

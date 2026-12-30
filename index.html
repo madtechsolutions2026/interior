@@ -9,9 +9,14 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230f3b41'/%3E%3Cpath d='M9 26V15a7 7 0 0 1 14 0v11z' fill='%23dba791'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Hedvig+Letters+Serif&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/hero.webp" media="(min-aspect-ratio: 17/20)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/hero-tall.webp" media="not all and (min-aspect-ratio: 17/20)" fetchpriority="high">
 <link rel="stylesheet" href="css/site.css">
+<link rel="modulepreload" href="js/scene.js"><link rel="modulepreload" href="assets/vendor/three.bundle.min.js">
+<style>#poster{background-image:url(data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAAAQBQCdASoYABcAPtFWpU2oJCOiMBgIAQAaCUATpl0QNGO8Kx+Dp3WDjeGHkHXuj4gAAP6xd/TbFuOG8p9mD95KdelDREjOsrOY8QGXVb22SBGXBia0kwyXxdOcvEUNig6z4W0MHwRLX5grbRn5OdUir6ZWdmJ+vjYpoa40vak27RmWJ5g7IYQaoD6k9axCY2mU6VaHVLaFyxx6l/rGaYPZ9DtXB1ecKEYG4AAA)}@media not all and (min-aspect-ratio: 17/20){#poster{background-image:url(data:image/webp;base64,UklGRhIBAABXRUJQVlA4IAYBAABwBgCdASoYACcAPtFeqE8oJSOiJWsxABoJYgCdM75EsptX8CV6ScCCnj2hvuzfQ/hRIaTXVQVSwYhv6RAA/udi5zd2Xy0BEpWatJvVEjk/ZE5oO2x3nhjhpNUIUVdhVyG6UnQ6EEl1LS8jm5dNinFQf78ZgYRdswF0mYPutI7U6/z3Tc6gH38aJpuZZLHKX97av7eh3nCmUe4gQFLsoCCLXwYZZ5KEa36gDrGK6B6kqwsqOcOaWptC/kh/Jz/bDWXN5G/yCnaVecyzDo0l5s9L5n1Kc0ReZ+LfojgwZU8HXaWYm133hx7edEZcPTRzaeIlXjc8e9d2dXD9py6zY1c6gLNhBgAA)}}</style>
 </head>
 <body>
+<picture id="poster" aria-hidden="true"><source media="(min-aspect-ratio: 17/20)" srcset="assets/img/hero.webp"><img src="assets/img/hero-tall.webp" alt="" fetchpriority="high"></picture>
 <canvas id="stage" aria-hidden="true"></canvas>
 <nav id="nav" aria-label="Main">
   <a class="logo" href="#top" data-name>Your Studio</a>
@@ -26,7 +31,7 @@
   <div class="copy"><h1>Walk through your home before it exists.</h1>
   <p>We design interiors in full 3D, so you see every wall, fabric and lamp before a single tile is laid.</p>
   <div class="row"><a class="btn" href="#contact">Plan my home</a><a class="btn line" href="#build">Take the tour</a></div></div>
-  <div id="load" role="status"><i></i><span>Opening the home</span></div>
+  <div id="load" role="status"><i></i><span>Starting the 3D tour</span></div>
 </header>
 
 <section id="build" class="three" style="--h:520"><div class="pin">

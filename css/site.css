@@ -11,6 +11,8 @@ small{font-size:14px;line-height:1.5}
 .btn:hover{background:#ffc75c}.btn.line{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffffb0}.btn.line:hover{background:#fff;color:var(--ink)}.btn.small{min-height:44px;padding:0 20px;font-size:15px}
 :focus-visible{outline:3px solid var(--saff);outline-offset:3px}
 
+/* the first view as a picture, on screen while the 3D loads; the canvas fades in over it */
+#poster{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--petrol) center/cover}#poster img{width:100%;height:100%;object-fit:cover}.no3d #poster{position:absolute;bottom:auto;height:100vh;height:100svh}
 #stage{position:fixed;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.4s ease;z-index:0}
 .ready #stage{opacity:1}
 main{position:relative;z-index:1}
@@ -70,7 +72,7 @@ form input,form select,form textarea{display:block;width:100%;margin-top:6px;min
 footer{position:relative;z-index:1;background:var(--cream);padding-block:56px 40px}footer .wrap{display:grid;grid-template-columns:2fr 1.2fr 1.2fr;gap:28px}footer .by{grid-column:1/-1;border-top:1px solid #10282c30;padding-top:24px;margin:0;font-size:1.125rem}footer .by b{white-space:nowrap}footer small{grid-column:1/-1}
 
 .up{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}.up.in{opacity:1;transform:none}
-.no3d #stage,.no3d #build,.no3d #light,.no3d #finish,.no3d #load{display:none}.no3d #top{background:url(../assets/img/project-villa.webp) center/cover}.no3d #rooms{height:auto;background:var(--petrol)}.no3d #rooms .pin{height:auto;position:static;padding:80px 0}.no3d .cap{position:static;opacity:1;transform:none;margin:0 auto}.no3d #contact{height:auto}.no3d #contact .pin{height:auto;padding:60px 18px}.no3d #contact .panel{position:static;transform:none;margin:auto}
+.no3d #stage,.no3d #build,.no3d #light,.no3d #finish,.no3d #load{display:none}.no3d #rooms{height:auto;background:var(--petrol)}.no3d #rooms .pin{height:auto;position:static;padding:80px 0}.no3d .cap{position:static;opacity:1;transform:none;margin:0 auto}.no3d #contact{height:auto}.no3d #contact .pin{height:auto;padding:60px 18px}.no3d #contact .panel{position:static;transform:none;margin:auto}
 @media(max-width:900px){
 .links,nav .btn{display:none}#burger{display:block}
 #top .copy{grid-template-columns:minmax(0,1fr);row-gap:16px}#top h1{grid-row:auto}.row{margin-top:4px}
