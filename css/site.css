@@ -12,7 +12,7 @@ small{font-size:14px;line-height:1.5}
 :focus-visible{outline:3px solid var(--saff);outline-offset:3px}
 
 /* the first view as a picture, on screen while the 3D loads; the canvas fades in over it */
-#poster{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--petrol) center/cover}#poster img{width:100%;height:100%;object-fit:cover}.no3d #poster{position:absolute;bottom:auto;height:100vh;height:100svh}
+#poster{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--petrol) center/cover}#poster img{width:100%;height:100%;object-fit:cover}.ready #poster{visibility:hidden;transition:visibility 0s 1.6s}.no3d #poster{position:absolute;bottom:auto;height:100vh;height:100svh}
 #stage{position:fixed;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.4s ease;z-index:0}
 .ready #stage{opacity:1}
 main{position:relative;z-index:1}
@@ -33,8 +33,8 @@ nav.solid{background:var(--petrol)}nav.hide{transform:translateY(-100%)}
 .ready #load{opacity:0}
 section.three{height:calc(var(--h)*1vh)}
 .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;pointer-events:none}.pin>*{pointer-events:auto}
-.cap{position:absolute;left:clamp(18px,4vw,56px);bottom:clamp(28px,7vh,72px);width:min(560px,calc(100% - 36px));opacity:0;transform:translateY(28px);transition:opacity .55s,transform .55s;pointer-events:none}
-.cap p{margin-top:12px;font-size:19px;max-width:26em}.cap.on{opacity:1;transform:none}
+.cap{position:absolute;left:clamp(18px,4vw,56px);bottom:clamp(28px,7vh,72px);width:min(560px,calc(100% - 36px));opacity:0;transform:translateY(28px);transition:opacity .28s,transform .3s;pointer-events:none}
+.cap p{margin-top:12px;font-size:19px;max-width:26em}.cap.on{opacity:1;transform:none;transition:opacity .5s .26s,transform .55s .26s}/* the old caption leaves before the new one arrives */
 .cap.side,.panel{background:var(--petrol);padding:clamp(22px,2.6vw,38px);border-radius:4px}
 .cap.side{width:min(430px,calc(100% - 36px))}.cap.side h2{font-size:clamp(32px,3.4vw,48px)}.cap.side p{font-size:17px}
 .panel{position:absolute;left:clamp(18px,4vw,56px);bottom:clamp(18px,6vh,64px);width:min(480px,calc(100% - 36px))}.panel h2{font-size:clamp(30px,3.2vw,46px)}.panel>p{margin-top:12px}
@@ -45,7 +45,8 @@ input[type=range]{appearance:none;width:100%;height:44px;background:none;cursor:
 .sw{margin-top:18px;display:grid;grid-template-columns:64px 1fr;align-items:center}.sw b{font-weight:600}.sw div{display:flex;gap:10px;flex-wrap:wrap}
 .sw button{width:48px;height:48px;border-radius:50%;border:3px solid var(--petrol);box-shadow:0 0 0 2px #ffffff55;cursor:pointer;transition:box-shadow .25s}.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--saff)}
 
-.pink{background:var(--pink)}.cream{background:var(--cream)}.petrol{background:var(--petrol);color:#fff}
+/* .996, not solid: next to a sticky section Chrome treats a solid colour as covering more of the canvas than it does and stops drawing the 3D there */
+.pink{background:rgb(219 167 145/.996)}.cream{background:rgb(247 238 230/.996)}.petrol{background:rgb(15 59 65/.996);color:#fff}
 .pink,.cream,.petrol{padding-block:clamp(72px,11vw,150px);position:relative}
 .head{display:flex;justify-content:space-between;align-items:end;gap:20px 40px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,56px)}.head h2{max-width:14em}.head p{max-width:24em}
 .ba{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:4px;--x:50%;touch-action:pan-y}.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ba .b{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
@@ -69,7 +70,7 @@ fieldset{border:0;padding:0;margin-top:26px}legend{font-weight:600;margin-bottom
 #faq .two{align-items:start}details{border-top:1.5px solid #10282c30;padding:6px 0}summary{cursor:pointer;list-style:none;font:400 24px/1.3 var(--serif);padding:14px 40px 14px 0;position:relative}summary::-webkit-details-marker{display:none}summary::after{content:"+";position:absolute;right:4px;top:10px;font:400 30px var(--sans);transition:.25s}details[open] summary::after{transform:rotate(45deg)}details p{padding-bottom:18px;max-width:38em}
 #contact .panel{left:auto;right:clamp(18px,4vw,56px);bottom:auto;top:50%;transform:translateY(-46%);width:min(540px,calc(100% - 36px))}form label{display:block;font-weight:600;font-size:15px;margin-top:14px}.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 form input,form select,form textarea{display:block;width:100%;margin-top:6px;min-height:48px;padding:11px 14px;border:0;border-radius:4px;background:#fff;color:var(--ink);font:400 16px var(--sans)}form textarea{resize:vertical}form .btn{margin-top:18px;width:100%}#fOut{white-space:pre-line;font-size:15px}#fOut:not(:empty){margin-top:14px}#fOut button{margin-top:8px}
-footer{position:relative;z-index:1;background:var(--cream);padding-block:56px 40px}footer .wrap{display:grid;grid-template-columns:2fr 1.2fr 1.2fr;gap:28px}footer .by{grid-column:1/-1;border-top:1px solid #10282c30;padding-top:24px;margin:0;font-size:1.125rem}footer .by b{white-space:nowrap}footer small{grid-column:1/-1}
+footer{position:relative;z-index:1;background:rgb(247 238 230/.996);padding-block:56px 40px}footer .wrap{display:grid;grid-template-columns:2fr 1.2fr 1.2fr;gap:28px}footer .by{grid-column:1/-1;border-top:1px solid #10282c30;padding-top:24px;margin:0;font-size:1.125rem}footer .by b{white-space:nowrap}footer small{grid-column:1/-1}
 
 .up{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}.up.in{opacity:1;transform:none}
 .no3d #stage,.no3d #build,.no3d #light,.no3d #finish,.no3d #load{display:none}.no3d #rooms{height:auto;background:var(--petrol)}.no3d #rooms .pin{height:auto;position:static;padding:80px 0}.no3d .cap{position:static;opacity:1;transform:none;margin:0 auto}.no3d #contact{height:auto}.no3d #contact .pin{height:auto;padding:60px 18px}.no3d #contact .panel{position:static;transform:none;margin:auto}
